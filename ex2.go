@@ -299,8 +299,15 @@ func weekSalary(n []int) int {
 // Notes
 // - All strings given will be lowercase.
 
+func mapLetters(word string) map[string][]int {
+	result := make(map[string][]int)
+	for i, ch := range word {
+		key := string(ch)
+		result[key] = append(result[key], i)
+	}
+	return result
+}
 func main() {
-	// Example usage of the functions
 	fmt.Println(lcm(9, 18))
 	fmt.Println(numInStr([]string{"1a", "a", "2b", "b"}))
 	fmt.Println(calcDays("12/28/2022"))
@@ -310,5 +317,6 @@ func main() {
 		fmt.Println(row)
 	}
 	fmt.Println(weekSalary([]int{8, 8, 8, 8, 8, 0, 15}))
+	fmt.Println(mapLetters("dodo"))
 
 }
